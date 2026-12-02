@@ -76,7 +76,9 @@ function EntriesTable({
 
   const AmountIcon = sentiment === "income" ? ArrowUpRight : ArrowDownRight;
   const amountClass =
-    sentiment === "income" ? "text-emerald-600" : "text-red-600";
+    sentiment === "income"
+      ? "text-emerald-600 dark:text-emerald-400"
+      : "text-red-600 dark:text-red-400";
   const amountSign = sentiment === "income" ? "+" : "−";
   const deleteAction =
     sentiment === "income" ? deleteIncomeEntry : deleteExpenseEntry;

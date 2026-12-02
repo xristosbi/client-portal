@@ -131,7 +131,7 @@ export default async function PortalProjectPage() {
                             className={cn(
                               "text-xs font-medium",
                               isCompleted
-                                ? "text-emerald-600"
+                                ? "text-emerald-600 dark:text-emerald-400"
                                 : isInProgress
                                   ? "text-gold"
                                   : "text-muted-foreground"

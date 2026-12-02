@@ -46,9 +46,9 @@ const amountFormatter = new Intl.NumberFormat("el-GR", {
 });
 
 const STATUS_CLASSES: Record<Profile["subscription_status"], string> = {
-  active: "text-emerald-600",
-  paused: "text-amber-600",
-  cancelled: "text-red-600",
+  active: "text-emerald-600 dark:text-emerald-400",
+  paused: "text-amber-600 dark:text-amber-400",
+  cancelled: "text-red-600 dark:text-red-400",
 };
 
 function SubscriptionCell({ client }: { client: Profile }) {
@@ -65,12 +65,12 @@ function SubscriptionCell({ client }: { client: Profile }) {
         {SUBSCRIPTION_STATUS_LABELS[client.subscription_status]}
       </span>
       {client.payment_method === "stripe_auto" && (
-        <Badge className="border-transparent bg-violet-100 text-violet-700 hover:bg-violet-100">
+        <Badge className="border-transparent bg-violet-100 text-violet-700 hover:bg-violet-100 dark:bg-violet-400/15 dark:text-violet-300 dark:hover:bg-violet-400/15">
           Stripe
         </Badge>
       )}
       {client.payment_method === "cash_manual" && (
-        <Badge className="border-transparent bg-emerald-100 text-emerald-700 hover:bg-emerald-100">
+        <Badge className="border-transparent bg-emerald-100 text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-400/15 dark:text-emerald-300 dark:hover:bg-emerald-400/15">
           Μετρητά
         </Badge>
       )}

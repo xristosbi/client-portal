@@ -2,6 +2,9 @@ import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
 import { SidebarNav, type NavItem } from "@/components/portal/sidebar-nav";
 import { UserMenu } from "@/components/portal/user-menu";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
+import { DecorationsToggle } from "@/components/seasonal/decorations-toggle";
+import { SantaHat } from "@/components/seasonal/santa-hat";
 import type { Profile } from "@/lib/types";
 
 interface PortalShellProps {
@@ -12,17 +15,20 @@ interface PortalShellProps {
 
 export function PortalShell({ profile, navItems, children }: PortalShellProps) {
   return (
-    <div className="flex min-h-screen bg-zinc-100/60">
-      {/* Sidebar */}
+    <div className="flex min-h-screen bg-canvas">
+      {/* Sidebar — dark in both themes (it's the brand surface) */}
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-zinc-800 bg-zinc-950 md:flex">
         <div className="flex items-center gap-3 px-5 py-5">
-          <Image
-            src="/logo.png"
-            alt="CB Automations"
-            width={52}
-            height={36}
-            className="h-9 w-auto shrink-0"
-          />
+          <div className="relative shrink-0">
+            <Image
+              src="/logo.png"
+              alt="CB Automations"
+              width={52}
+              height={36}
+              className="h-9 w-auto"
+            />
+            <SantaHat size={20} />
+          </div>
           <div className="min-w-0">
             <p className="truncate text-sm font-semibold text-zinc-50">
               CB Automations
@@ -35,8 +41,12 @@ export function PortalShell({ profile, navItems, children }: PortalShellProps) {
           <SidebarNav items={navItems} />
         </div>
 
-        <div className="border-t border-zinc-800 p-3">
+        <div className="space-y-2 border-t border-zinc-800 p-3">
           <UserMenu profile={profile} />
+          <div className="flex items-center gap-1 px-1">
+            <ThemeToggle dark />
+            <DecorationsToggle dark />
+          </div>
         </div>
       </aside>
 
@@ -45,13 +55,16 @@ export function PortalShell({ profile, navItems, children }: PortalShellProps) {
         {/* Mobile header */}
         <header className="sticky top-0 z-20 flex items-center justify-between border-b border-zinc-800 bg-zinc-950 px-4 py-3 md:hidden">
           <div className="flex items-center gap-2">
-            <Image
-              src="/logo.png"
-              alt="CB Automations"
-              width={41}
-              height={28}
-              className="h-7 w-auto"
-            />
+            <div className="relative shrink-0">
+              <Image
+                src="/logo.png"
+                alt="CB Automations"
+                width={41}
+                height={28}
+                className="h-7 w-auto"
+              />
+              <SantaHat size={16} />
+            </div>
             <span className="text-sm font-semibold text-zinc-50">
               CB Automations
             </span>
@@ -61,8 +74,12 @@ export function PortalShell({ profile, navItems, children }: PortalShellProps) {
               </Badge>
             )}
           </div>
-          <div className="w-40">
-            <UserMenu profile={profile} />
+          <div className="flex items-center gap-1">
+            <ThemeToggle dark />
+            <DecorationsToggle dark />
+            <div className="w-36">
+              <UserMenu profile={profile} />
+            </div>
           </div>
         </header>
 

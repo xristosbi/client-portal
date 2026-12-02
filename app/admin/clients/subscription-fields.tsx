@@ -41,9 +41,12 @@ export function SubscriptionFields({
   const [hasSubscription, setHasSubscription] = useState(defaultChecked);
 
   return (
-    <div className="space-y-4 rounded-lg border bg-muted/30 p-4">
+    <div className="space-y-3 rounded-lg border bg-muted/30 p-3">
       <div className="flex items-center justify-between gap-4">
-        <Label htmlFor={`${idPrefix}_has_subscription`} className="cursor-pointer">
+        <Label
+          htmlFor={`${idPrefix}_has_subscription`}
+          className="cursor-pointer"
+        >
           Έχει μηνιαία συνδρομή;
         </Label>
         <Switch
@@ -56,67 +59,71 @@ export function SubscriptionFields({
 
       {hasSubscription && (
         <>
-          <div className="space-y-2">
-            <Label htmlFor={`${idPrefix}_subscription_amount`}>
-              Ποσό συνδρομής (€/μήνα) *
-            </Label>
-            <Input
-              id={`${idPrefix}_subscription_amount`}
-              name="subscription_amount"
-              type="number"
-              inputMode="decimal"
-              step="0.01"
-              min="0.01"
-              placeholder="π.χ. 150"
-              defaultValue={defaultAmount ?? undefined}
-              required
-            />
-          </div>
+          {/* Amount + method + billing day share one row on desktop so the
+              dialog stays within the viewport. */}
+          <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)_minmax(0,0.8fr)]">
+            <div className="space-y-1.5">
+              <Label htmlFor={`${idPrefix}_subscription_amount`}>
+                Ποσό (€/μήνα) *
+              </Label>
+              <Input
+                id={`${idPrefix}_subscription_amount`}
+                name="subscription_amount"
+                type="number"
+                inputMode="decimal"
+                step="0.01"
+                min="0.01"
+                placeholder="150"
+                defaultValue={defaultAmount ?? undefined}
+                required
+              />
+            </div>
 
-          <div className="space-y-2">
-            <Label htmlFor={`${idPrefix}_subscription_billing_day`}>
-              Ημέρα χρέωσης του μήνα
-            </Label>
-            <Input
-              id={`${idPrefix}_subscription_billing_day`}
-              name="subscription_billing_day"
-              type="number"
-              inputMode="numeric"
-              step="1"
-              min="1"
-              max="31"
-              placeholder="π.χ. 15"
-              defaultValue={defaultBillingDay ?? undefined}
-            />
-          </div>
+            <div className="space-y-1.5">
+              <Label>Τρόπος πληρωμής *</Label>
+              <Select
+                name="payment_method"
+                defaultValue={defaultMethod ?? undefined}
+                required
+              >
+                <SelectTrigger aria-label="Επιλογή τρόπου πληρωμής">
+                  <SelectValue placeholder="Επιλέξτε" />
+                </SelectTrigger>
+                <SelectContent>
+                  {(
+                    Object.entries(PAYMENT_METHOD_LABELS) as [
+                      PaymentMethod,
+                      string,
+                    ][]
+                  ).map(([value, label]) => (
+                    <SelectItem key={value} value={value}>
+                      {label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
 
-          <div className="space-y-2">
-            <Label>Τρόπος πληρωμής *</Label>
-            <Select
-              name="payment_method"
-              defaultValue={defaultMethod ?? undefined}
-              required
-            >
-              <SelectTrigger aria-label="Επιλογή τρόπου πληρωμής">
-                <SelectValue placeholder="Επιλέξτε τρόπο πληρωμής" />
-              </SelectTrigger>
-              <SelectContent>
-                {(
-                  Object.entries(PAYMENT_METHOD_LABELS) as [
-                    PaymentMethod,
-                    string,
-                  ][]
-                ).map(([value, label]) => (
-                  <SelectItem key={value} value={value}>
-                    {label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            <div className="space-y-1.5">
+              <Label htmlFor={`${idPrefix}_subscription_billing_day`}>
+                Ημέρα χρέωσης
+              </Label>
+              <Input
+                id={`${idPrefix}_subscription_billing_day`}
+                name="subscription_billing_day"
+                type="number"
+                inputMode="numeric"
+                step="1"
+                min="1"
+                max="31"
+                placeholder="15"
+                defaultValue={defaultBillingDay ?? undefined}
+              />
+            </div>
           </div>
 
           {showStatus && (
-            <div className="space-y-2">
+            <div className="space-y-1.5">
               <Label>Κατάσταση συνδρομής *</Label>
               <Select name="subscription_status" defaultValue={defaultStatus}>
                 <SelectTrigger aria-label="Επιλογή κατάστασης συνδρομής">

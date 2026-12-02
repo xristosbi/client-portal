@@ -7,8 +7,10 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogDescription,
+  DialogFooter,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
@@ -69,8 +71,9 @@ function NewInvoiceForm({
   }, [state.status, onSuccess]);
 
   return (
-    <form action={formAction} className="space-y-4">
-      <div className="space-y-2">
+    <form action={formAction} className="flex min-h-0 flex-1 flex-col gap-4">
+      <DialogBody className="space-y-3">
+      <div className="space-y-1.5">
         <Label>Πελάτης *</Label>
         <Select name="client_id" required>
           <SelectTrigger aria-label="Επιλογή πελάτη">
@@ -85,20 +88,32 @@ function NewInvoiceForm({
           </SelectContent>
         </Select>
       </div>
-      <div className="space-y-2">
-        <Label htmlFor="invoice_amount">Ποσό (€) *</Label>
-        <Input
-          id="invoice_amount"
-          name="amount"
-          type="number"
-          inputMode="decimal"
-          step="0.01"
-          min="0"
-          placeholder="0,00"
-          required
-        />
+      <div className="grid gap-3 sm:grid-cols-2">
+        <div className="space-y-1.5">
+          <Label htmlFor="invoice_amount">Ποσό (€) *</Label>
+          <Input
+            id="invoice_amount"
+            name="amount"
+            type="number"
+            inputMode="decimal"
+            step="0.01"
+            min="0"
+            placeholder="0,00"
+            required
+          />
+        </div>
+        <div className="space-y-1.5">
+          <Label htmlFor="invoice_date">Ημερομηνία *</Label>
+          <Input
+            id="invoice_date"
+            name="entry_date"
+            type="date"
+            defaultValue={localToday()}
+            required
+          />
+        </div>
       </div>
-      <div className="space-y-2">
+      <div className="space-y-1.5">
         <Label htmlFor="invoice_description">Περιγραφή *</Label>
         <Input
           id="invoice_description"
@@ -107,17 +122,7 @@ function NewInvoiceForm({
           required
         />
       </div>
-      <div className="space-y-2">
-        <Label htmlFor="invoice_date">Ημερομηνία *</Label>
-        <Input
-          id="invoice_date"
-          name="entry_date"
-          type="date"
-          defaultValue={localToday()}
-          required
-        />
-      </div>
-      <div className="space-y-2">
+      <div className="space-y-1.5">
         <Label htmlFor="invoice_file">Αρχείο PDF *</Label>
         <Input
           id="invoice_file"
@@ -139,8 +144,11 @@ function NewInvoiceForm({
           {state.error}
         </p>
       )}
+      </DialogBody>
 
-      <SubmitButton />
+      <DialogFooter className="border-t pt-4">
+        <SubmitButton />
+      </DialogFooter>
     </form>
   );
 }

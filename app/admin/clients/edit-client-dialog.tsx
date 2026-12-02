@@ -7,8 +7,10 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogDescription,
+  DialogFooter,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
@@ -59,9 +61,10 @@ function EditClientForm({
   }, [state.status, onSuccess]);
 
   return (
-    <form action={formAction} className="space-y-4">
+    <form action={formAction} className="flex min-h-0 flex-1 flex-col gap-4">
       <input type="hidden" name="client_id" value={client.id} />
 
+      <DialogBody className="space-y-3">
       <SubscriptionFields
         idPrefix={`edit_${client.id}`}
         defaultChecked={client.has_subscription}
@@ -80,8 +83,11 @@ function EditClientForm({
           {state.error}
         </p>
       )}
+      </DialogBody>
 
-      <SubmitButton />
+      <DialogFooter className="border-t pt-4">
+        <SubmitButton />
+      </DialogFooter>
     </form>
   );
 }

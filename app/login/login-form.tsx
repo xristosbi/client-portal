@@ -67,14 +67,14 @@ function ForgotPasswordForm({ onBack }: { onBack: () => void }) {
   if (sent) {
     return (
       <div className="space-y-4">
-        <p className="rounded-md border border-zinc-800 bg-zinc-900/60 px-3 py-3 text-sm text-zinc-300">
+        <p className="rounded-md border bg-muted/50 px-3 py-3 text-sm text-muted-foreground">
           Αν υπάρχει λογαριασμός με αυτό το email, θα λάβεις σύνδεσμο
           επαναφοράς.
         </p>
         <Button
           type="button"
           variant="ghost"
-          className="w-full text-zinc-400 hover:bg-zinc-800/60 hover:text-zinc-100"
+          className="w-full"
           onClick={onBack}
         >
           <ArrowLeft />
@@ -86,12 +86,12 @@ function ForgotPasswordForm({ onBack }: { onBack: () => void }) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <p className="text-sm text-zinc-400">
+      <p className="text-sm text-muted-foreground">
         Δώστε το email σας και θα σας στείλουμε σύνδεσμο για να ορίσετε νέο
         κωδικό.
       </p>
       <div className="space-y-2">
-        <Label htmlFor="reset_email" className="text-zinc-200">
+        <Label htmlFor="reset_email">
           Email
         </Label>
         <Input
@@ -102,7 +102,7 @@ function ForgotPasswordForm({ onBack }: { onBack: () => void }) {
           value={email}
           onChange={(event) => setEmail(event.target.value)}
           required
-          className="border-zinc-700 bg-zinc-900/60 text-zinc-100 placeholder:text-zinc-500 focus-visible:ring-gold"
+          className="focus-visible:ring-gold"
         />
       </div>
 
@@ -125,7 +125,7 @@ function ForgotPasswordForm({ onBack }: { onBack: () => void }) {
       <Button
         type="button"
         variant="ghost"
-        className="w-full text-zinc-400 hover:bg-zinc-800/60 hover:text-zinc-100"
+        className="w-full"
         onClick={onBack}
       >
         <ArrowLeft />
@@ -146,7 +146,7 @@ export function LoginForm() {
   return (
     <form action={formAction} className="space-y-4">
       <div className="space-y-2">
-        <Label htmlFor="email" className="text-zinc-200">
+        <Label htmlFor="email">
           Email
         </Label>
         <Input
@@ -156,11 +156,11 @@ export function LoginForm() {
           autoComplete="email"
           placeholder="you@example.com"
           required
-          className="border-zinc-700 bg-zinc-900/60 text-zinc-100 placeholder:text-zinc-500 focus-visible:ring-gold"
+          className="focus-visible:ring-gold"
         />
       </div>
       <div className="space-y-2">
-        <Label htmlFor="password" className="text-zinc-200">
+        <Label htmlFor="password">
           Κωδικός πρόσβασης
         </Label>
         <Input
@@ -170,12 +170,12 @@ export function LoginForm() {
           autoComplete="current-password"
           placeholder="••••••••"
           required
-          className="border-zinc-700 bg-zinc-900/60 text-zinc-100 placeholder:text-zinc-500 focus-visible:ring-gold"
+          className="focus-visible:ring-gold"
         />
         <button
           type="button"
           onClick={() => setMode("forgot")}
-          className="text-xs text-zinc-400 underline-offset-4 hover:text-gold hover:underline"
+          className="text-xs text-muted-foreground underline-offset-4 hover:text-gold hover:underline"
         >
           Ξέχασα τον κωδικό μου
         </button>
@@ -184,7 +184,7 @@ export function LoginForm() {
       {state.error && (
         <p
           role="alert"
-          className="rounded-md border border-red-900/60 bg-red-950/50 px-3 py-2 text-sm text-red-300"
+          className="rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive"
         >
           {state.error}
         </p>

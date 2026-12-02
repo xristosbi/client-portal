@@ -6,6 +6,8 @@
   :root {
     --background: 0 0% 100%;
     --foreground: 240 10% 3.9%;
+    /* App content area behind the cards (sidebar stays dark in both themes). */
+    --canvas: 240 5% 96%;
     --card: 0 0% 100%;
     --card-foreground: 240 10% 3.9%;
     --popover: 0 0% 100%;
@@ -31,9 +33,11 @@
   .dark {
     --background: 240 10% 3.9%;
     --foreground: 0 0% 98%;
-    --card: 240 10% 3.9%;
+    --canvas: 240 10% 3.9%;
+    /* Lifted off the canvas so cards/dialogs read as surfaces in dark mode. */
+    --card: 240 6% 10%;
     --card-foreground: 0 0% 98%;
-    --popover: 240 10% 3.9%;
+    --popover: 240 6% 10%;
     --popover-foreground: 0 0% 98%;
     --primary: 0 0% 98%;
     --primary-foreground: 240 5.9% 10%;
@@ -59,5 +63,46 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Seasonal decorations (components/seasonal/*) — safe to delete with them.
+   --------------------------------------------------------------------------- */
+@keyframes snow-fall {
+  0% {
+    transform: translate3d(0, -12vh, 0);
+    opacity: 0;
+  }
+  8% {
+    opacity: var(--snow-opacity, 0.8);
+  }
+  92% {
+    opacity: var(--snow-opacity, 0.8);
+  }
+  100% {
+    transform: translate3d(var(--snow-drift, 0px), 108vh, 0);
+    opacity: 0;
+  }
+}
+
+.snow-flake {
+  position: absolute;
+  top: 0;
+  border-radius: 9999px;
+  will-change: transform, opacity;
+  animation-name: snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.snow-paused .snow-flake {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow-flake {
+    animation: none;
+    opacity: 0;
   }
 }

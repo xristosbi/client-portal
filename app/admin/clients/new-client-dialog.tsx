@@ -14,8 +14,10 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogDescription,
+  DialogFooter,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
@@ -109,13 +111,13 @@ function NewClientForm() {
 
   if (state.status === "success" && state.tempPassword) {
     return (
-      <div className="space-y-4">
-        <div className="rounded-lg border border-gold/40 bg-gold/5 p-4">
-          <div className="mb-2 flex items-center gap-2 text-sm font-semibold">
+      <div className="space-y-3">
+        <div className="rounded-lg border border-gold/40 bg-gold/5 p-3">
+          <div className="mb-1.5 flex items-center gap-2 text-sm font-semibold">
             <ShieldAlert className="h-4 w-4 text-gold" />
             Προσωρινός κωδικός πρόσβασης
           </div>
-          <p className="mb-3 text-xs text-muted-foreground">
+          <p className="mb-2 text-xs text-muted-foreground">
             Αντέγραψε αυτόν τον κωδικό — <strong>δε θα ξαναφανεί</strong>.
             Στείλε τον στον πελάτη μαζί με το email σύνδεσης.
           </p>
@@ -147,58 +149,70 @@ function NewClientForm() {
           tempPassword={state.tempPassword}
         />
         <p className="text-center text-xs text-muted-foreground">
-          Στέλνει στον πελάτη τα στοιχεία σύνδεσης με τον προσωρινό κωδικό.
+          Στέλνει τα στοιχεία σύνδεσης με τον προσωρινό κωδικό.
         </p>
       </div>
     );
   }
 
   return (
-    <form action={formAction} className="space-y-4">
-      <div className="space-y-2">
-        <Label htmlFor="full_name">Όνομα *</Label>
-        <Input
-          id="full_name"
-          name="full_name"
-          placeholder="π.χ. Μαρία Παπαδοπούλου"
-          required
-        />
-      </div>
-      <div className="space-y-2">
-        <Label htmlFor="company_name">Εταιρία</Label>
-        <Input
-          id="company_name"
-          name="company_name"
-          placeholder="π.χ. Derma Clinic Αθήνα"
-        />
-      </div>
-      <div className="space-y-2">
-        <Label htmlFor="email">Email *</Label>
-        <Input
-          id="email"
-          name="email"
-          type="email"
-          placeholder="client@example.com"
-          required
-        />
-      </div>
-      <div className="space-y-2">
-        <Label htmlFor="phone">Τηλέφωνο</Label>
-        <Input id="phone" name="phone" placeholder="+30 69..." />
-      </div>
+    <form
+      action={formAction}
+      className="flex min-h-0 flex-1 flex-col gap-4"
+    >
+      <DialogBody className="space-y-3">
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div className="space-y-1.5">
+            <Label htmlFor="full_name">Όνομα *</Label>
+            <Input
+              id="full_name"
+              name="full_name"
+              placeholder="π.χ. Μαρία Παπαδοπούλου"
+              required
+            />
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="company_name">Εταιρία</Label>
+            <Input
+              id="company_name"
+              name="company_name"
+              placeholder="π.χ. Derma Clinic"
+            />
+          </div>
+        </div>
 
-      <SubscriptionFields idPrefix="new_client" />
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div className="space-y-1.5">
+            <Label htmlFor="email">Email *</Label>
+            <Input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="client@example.com"
+              required
+            />
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="phone">Τηλέφωνο</Label>
+            <Input id="phone" name="phone" placeholder="+30 69..." />
+          </div>
+        </div>
 
-      {state.status === "error" && state.error && (
-        <p
-          role="alert"
-          className="rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive"
-        >
-          {state.error}
-        </p>
-      )}
+        <SubscriptionFields idPrefix="new_client" />
 
-      <SubmitButton />
+        {state.status === "error" && state.error && (
+          <p
+            role="alert"
+            className="rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive"
+          >
+            {state.error}
+          </p>
+        )}
+      </DialogBody>
+
+      <DialogFooter className="border-t pt-4">
+        <SubmitButton />
+      </DialogFooter>
     </form>
   );
 }

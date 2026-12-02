@@ -37,14 +37,16 @@ export function TicketThread({ messages }: { messages: ThreadMessage[] }) {
             className={cn(
               "max-w-[85%] rounded-lg px-4 py-3 sm:max-w-[70%]",
               message.isOwn
-                ? "bg-zinc-900 text-zinc-50"
+                ? "bg-primary text-primary-foreground"
                 : "border bg-muted/40"
             )}
           >
             <div
               className={cn(
                 "mb-1 flex flex-wrap items-baseline gap-x-2 text-xs",
-                message.isOwn ? "text-zinc-400" : "text-muted-foreground"
+                message.isOwn
+                  ? "text-primary-foreground/70"
+                  : "text-muted-foreground"
               )}
             >
               <span className="font-medium">{message.senderLabel}</span>

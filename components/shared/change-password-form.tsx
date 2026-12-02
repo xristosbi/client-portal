@@ -17,8 +17,6 @@ interface ChangePasswordFormProps {
   successMessage?: string;
   /** Runs after a successful update (e.g. to redirect). */
   onSuccess?: () => void;
-  /** Dark styling for the reset page, which sits outside the portal shell. */
-  dark?: boolean;
 }
 
 export function ChangePasswordForm({
@@ -26,7 +24,6 @@ export function ChangePasswordForm({
   submitLabel = "Αλλαγή Κωδικού",
   successMessage = "Ο κωδικός σου ενημερώθηκε.",
   onSuccess,
-  dark = false,
 }: ChangePasswordFormProps) {
   const [password, setPassword] = useState("");
   const [confirmation, setConfirmation] = useState("");
@@ -77,17 +74,10 @@ export function ChangePasswordForm({
     onSuccess?.();
   }
 
-  const inputClass = dark
-    ? "border-zinc-700 bg-zinc-900/60 text-zinc-100 placeholder:text-zinc-500 focus-visible:ring-gold"
-    : undefined;
-
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <div className="space-y-2">
-        <Label
-          htmlFor={`${idPrefix}_password`}
-          className={dark ? "text-zinc-200" : undefined}
-        >
+        <Label htmlFor={`${idPrefix}_password`}>
           Νέος Κωδικός
         </Label>
         <Input
@@ -97,23 +87,15 @@ export function ChangePasswordForm({
           placeholder="••••••••"
           value={password}
           onChange={(event) => setPassword(event.target.value)}
-          className={inputClass}
           required
         />
-        <p
-          className={
-            dark ? "text-xs text-zinc-500" : "text-xs text-muted-foreground"
-          }
-        >
+        <p className="text-xs text-muted-foreground">
           Τουλάχιστον {MIN_LENGTH} χαρακτήρες.
         </p>
       </div>
 
       <div className="space-y-2">
-        <Label
-          htmlFor={`${idPrefix}_confirmation`}
-          className={dark ? "text-zinc-200" : undefined}
-        >
+        <Label htmlFor={`${idPrefix}_confirmation`}>
           Επιβεβαίωση Κωδικού
         </Label>
         <Input
@@ -123,7 +105,6 @@ export function ChangePasswordForm({
           placeholder="••••••••"
           value={confirmation}
           onChange={(event) => setConfirmation(event.target.value)}
-          className={inputClass}
           required
         />
       </div>
@@ -131,23 +112,13 @@ export function ChangePasswordForm({
       {error && (
         <p
           role="alert"
-          className={
-            dark
-              ? "rounded-md border border-red-900/60 bg-red-950/50 px-3 py-2 text-sm text-red-300"
-              : "rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive"
-          }
+          className="rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive"
         >
           {error}
         </p>
       )}
 
-      <Button
-        type="submit"
-        disabled={pending}
-        className={
-          dark ? "w-full bg-gold text-gold-foreground hover:bg-gold/90" : undefined
-        }
-      >
+      <Button type="submit" disabled={pending}>
         {pending ? (
           <>
             <Loader2 className="animate-spin" />

@@ -55,7 +55,7 @@ export function ResetPasswordForm() {
 
   if (status === "checking") {
     return (
-      <div className="flex items-center justify-center gap-2 py-6 text-sm text-zinc-400">
+      <div className="flex items-center justify-center gap-2 py-6 text-sm text-muted-foreground">
         <Loader2 className="h-4 w-4 animate-spin" />
         Έλεγχος συνδέσμου…
       </div>
@@ -65,7 +65,7 @@ export function ResetPasswordForm() {
   if (status === "invalid") {
     return (
       <div className="space-y-4">
-        <p className="rounded-md border border-red-900/60 bg-red-950/50 px-3 py-3 text-sm text-red-300">
+        <p className="rounded-md border border-destructive/30 bg-destructive/10 px-3 py-3 text-sm text-destructive">
           Ο σύνδεσμος επαναφοράς δεν είναι έγκυρος ή έχει λήξει. Ζητήστε νέο
           σύνδεσμο από τη σελίδα σύνδεσης.
         </p>
@@ -82,7 +82,6 @@ export function ResetPasswordForm() {
   return (
     <ChangePasswordForm
       idPrefix="reset"
-      dark
       submitLabel="Ορισμός Κωδικού"
       successMessage="Ο κωδικός σου ενημερώθηκε."
       onSuccess={() => {

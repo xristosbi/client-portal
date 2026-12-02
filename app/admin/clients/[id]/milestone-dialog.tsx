@@ -7,8 +7,10 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogDescription,
+  DialogFooter,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
@@ -77,14 +79,15 @@ function MilestoneForm({
   }, [state.status, successMessage, onSuccess]);
 
   return (
-    <form action={formAction} className="space-y-4">
+    <form action={formAction} className="flex min-h-0 flex-1 flex-col gap-4">
       {milestone ? (
         <input type="hidden" name="milestone_id" value={milestone.id} />
       ) : (
         <input type="hidden" name="project_id" value={projectId} />
       )}
 
-      <div className="space-y-2">
+      <DialogBody className="space-y-3">
+      <div className="space-y-1.5">
         <Label htmlFor="milestone_title">Τίτλος *</Label>
         <Input
           id="milestone_title"
@@ -95,7 +98,7 @@ function MilestoneForm({
         />
       </div>
 
-      <div className="space-y-2">
+      <div className="space-y-1.5">
         <Label htmlFor="milestone_description">Περιγραφή</Label>
         <Textarea
           id="milestone_description"
@@ -146,8 +149,11 @@ function MilestoneForm({
           {state.error}
         </p>
       )}
+      </DialogBody>
 
-      <SubmitButton isEdit={Boolean(milestone)} />
+      <DialogFooter className="border-t pt-4">
+        <SubmitButton isEdit={Boolean(milestone)} />
+      </DialogFooter>
     </form>
   );
 }
